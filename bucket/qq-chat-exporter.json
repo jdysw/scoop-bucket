@@ -1,0 +1,26 @@
+{
+    "version": "6.4.3",
+    "description": "Export QQ chat history to HTML, TXT, JSON, Excel, and more (NapCat QCE).",
+    "homepage": "https://github.com/shuakami/qq-chat-exporter",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/shuakami/qq-chat-exporter/releases/download/v6.4.3/NapCat-QCE-Windows-x64-v6.4.3.zip",
+            "hash": "bf0ef6090398175a0c396dfd46912399c7531b0f35c3c4ffc7a62166ab0a616e"
+        }
+    },
+    "shortcuts": [
+        [
+            "QQ Chat Exporter.exe",
+            "QQ Chat Exporter"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/shuakami/qq-chat-exporter/releases/download/v$version/NapCat-QCE-Windows-x64-v$version.zip"
+            }
+        }
+    }
+}

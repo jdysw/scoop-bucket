@@ -1,0 +1,33 @@
+{
+    "version": "0.1.27",
+    "description": "A native music player you extend with plugins (MyGo Music).",
+    "homepage": "https://github.com/egoist/mygo-music",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/egoist/mygo-music/releases/download/v0.1.27/mygo-music-setup-0.1.27-amd64.exe#/dl.7z",
+            "hash": "245e98395b0d6e25441a33533c7a32fdb9875f0a037c1e19dcd5c7cf1b307526"
+        },
+        "arm64": {
+            "url": "https://github.com/egoist/mygo-music/releases/download/v0.1.27/mygo-music-setup-0.1.27-arm64.exe#/dl.7z",
+            "hash": "fdb13245de62dbaff093b748f7f055121134d0659cab57b75ff953ff1cae4737"
+        }
+    },
+    "shortcuts": [
+        [
+            "MyGo Music.exe",
+            "MyGo Music"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/egoist/mygo-music/releases/download/v$version/mygo-music-setup-$version-amd64.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/egoist/mygo-music/releases/download/v$version/mygo-music-setup-$version-arm64.exe#/dl.7z"
+            }
+        }
+    }
+}

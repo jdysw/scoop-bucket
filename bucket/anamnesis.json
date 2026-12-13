@@ -1,0 +1,20 @@
+{
+    "version": "7.58.5",
+    "description": "Standalone posing and appearance tool for Final Fantasy XIV.",
+    "homepage": "https://github.com/imchillin/Anamnesis",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/imchillin/Anamnesis/releases/download/v7.58.5/Anamnesis-win-stable.msi",
+            "hash": "1926ce39c2cbe4dd25fb3589352f8857a74223f72c5b5a8751f3fa5cb9bd9a9a"
+        }
+    },
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/imchillin/Anamnesis/releases/download/v$version/Anamnesis-win-stable.msi"
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "version": "0.8.5",
+    "description": "External HUD overlay for Arknights: Endfield.",
+    "homepage": "https://github.com/Nedlitex/EndHud",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Nedlitex/EndHud/releases/download/v0.8.5/EndHud-0.8.5-portable.exe#/EndHud.exe",
+            "hash": "682e0c4bac848221eca59f6f86d51769c3fa7c2c85ef461248ddd50542aab626"
+        }
+    },
+    "bin": "EndHud.exe",
+    "shortcuts": [
+        [
+            "EndHud.exe",
+            "EndHud"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Nedlitex/EndHud/releases/download/v$version/EndHud-$version-portable.exe#/EndHud.exe"
+            }
+        }
+    }
+}

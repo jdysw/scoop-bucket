@@ -1,0 +1,27 @@
+{
+    "version": "2.28.0",
+    "description": "Honkai: Star Rail automation assistant (崩坏：星穹铁道助手).",
+    "homepage": "https://github.com/Shasnow/StarRailAssistant",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Shasnow/StarRailAssistant/releases/download/v2.28.0/StarRailAssistant_v2.28.0.zip",
+            "hash": "8414defc1cb6cd7011b49c420ac0ee700e41da788367ed9c74e865bcac7be61d"
+        }
+    },
+    "bin": "SRA.exe",
+    "shortcuts": [
+        [
+            "SRA.exe",
+            "StarRailAssistant"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Shasnow/StarRailAssistant/releases/download/v$version/StarRailAssistant_v$version.zip"
+            }
+        }
+    }
+}

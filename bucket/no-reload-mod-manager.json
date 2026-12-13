@@ -1,0 +1,29 @@
+{
+    "version": "3.3.2+1",
+    "description": "A tool to manage your XXMI Anime Games Mods.",
+    "homepage": "https://github.com/Aglglg/No-Reload-Mod-Manager",
+    "license": "Freeware",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/Aglglg/No-Reload-Mod-Manager/releases/download/v3.3.2/no_reload_mod_manager-3.3.2%2B1-windows-portable.zip",
+            "hash": "d322cba731ff703d9ba128f405e8bb496181c5296f51f9cc51819312a468b057"
+        }
+    },
+    "shortcuts": [
+        [
+            "No_Reload_Mod_Manager.exe",
+            "No Reload Mod Manager"
+        ]
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/Aglglg/No-Reload-Mod-Manager/releases/latest",
+        "regex": "releases/download/v(?<tag>[\\d.]+)/no_reload_mod_manager-([\\d.+]+)-windows-portable\\.zip"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/Aglglg/No-Reload-Mod-Manager/releases/download/v$matchTag/no_reload_mod_manager-$version-windows-portable.zip"
+            }
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+    "version": "0.5.1",
+    "description": "Give cloud AI agents a real development environment (WebCodex Desktop).",
+    "homepage": "https://github.com/yyjeqhc/webcodex",
+    "license": "Apache-2.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-desktop-v0.5.1-win32-x64-setup.exe#/dl.7z",
+            "hash": "a4762ab16f8135d6935d97e28895a232c9d12864865242973ed21cc200bcdf4f"
+        },
+        "arm64": {
+            "url": "https://github.com/yyjeqhc/webcodex/releases/download/v0.5.1/webcodex-desktop-v0.5.1-win32-arm64-setup.exe#/dl.7z",
+            "hash": "7c3257e125c049d5517e3549650be0e624fb301788917adeb406e6920e984160"
+        }
+    },
+    "shortcuts": [
+        [
+            "WebCodex.exe",
+            "WebCodex Desktop"
+        ]
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/yyjeqhc/webcodex/releases/download/v$version/webcodex-desktop-v$version-win32-x64-setup.exe#/dl.7z"
+            },
+            "arm64": {
+                "url": "https://github.com/yyjeqhc/webcodex/releases/download/v$version/webcodex-desktop-v$version-win32-arm64-setup.exe#/dl.7z"
+            }
+        }
+    }
+}
