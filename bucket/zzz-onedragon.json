@@ -1,0 +1,36 @@
+{
+    "version": "2.6.2",
+    "description": "Zenless Zone Zero automation assistant (绝区零一条龙).",
+    "homepage": "https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/releases/download/v2.6.2/ZenlessZoneZero-OneDragon-v2.6.2-WithRuntime-Full.zip",
+            "hash": "6ae41b9bc1f8ff49e94ae6930d7c7be4b648339b2b62f70e8482ebbe7145383b"
+        }
+    },
+    "bin": [
+        [
+            "OneDragon-RuntimeLauncher.exe",
+            "zzz-onedragon"
+        ]
+    ],
+    "shortcuts": [
+        [
+            "OneDragon-RuntimeLauncher.exe",
+            "绝区零一条龙"
+        ]
+    ],
+    "persist": [
+        "config",
+        ".log"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/OneDragon-Anything/ZenlessZoneZero-OneDragon/releases/download/v$version/ZenlessZoneZero-OneDragon-v$version-WithRuntime-Full.zip"
+            }
+        }
+    }
+}
