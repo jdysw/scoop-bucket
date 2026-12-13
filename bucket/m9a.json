@@ -1,0 +1,32 @@
+{
+    "version": "4.16.0",
+    "description": "Assistant for Reverse: 1999 (重返未来：1999 小助手), powered by MaaFramework (MXU).",
+    "homepage": "https://github.com/MAA1999/M9A",
+    "license": "AGPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/MAA1999/M9A/releases/download/v4.16.0/M9A-win-x86_64-v4.16.0-MXU.zip",
+            "hash": "28720694b4e24f9c7ceafec1049d2b66c4535d9b19202975f3b87fb5c577617f"
+        }
+    },
+    "bin": "m9a.exe",
+    "shortcuts": [
+        [
+            "m9a.exe",
+            "M9A"
+        ]
+    ],
+    "persist": [
+        "cache",
+        "config",
+        "debug"
+    ],
+    "checkver": "github",
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/MAA1999/M9A/releases/download/v$version/M9A-win-x86_64-v$version-MXU.zip"
+            }
+        }
+    }
+}
