@@ -24,6 +24,8 @@
             "64bit": {
                 "url": "https://github.com/Aglglg/No-Reload-Mod-Manager/releases/download/v$matchTag/no_reload_mod_manager-$version-windows-portable.zip"
             }
-        }
-    }
+        },
+        "extract_dir": "No Reload Mod Manager v$matchTag"
+    },
+    "extract_dir": "No Reload Mod Manager v3.3.2"
 }

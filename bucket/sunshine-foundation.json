@@ -28,5 +28,6 @@
                 "url": "https://github.com/qiin2333/Sunshine/releases/download/$matchTag/Sunshine.v$matchShort.Portable-x64.zip"
             }
         }
-    }
+    },
+    "extract_dir": "Sunshine"
 }

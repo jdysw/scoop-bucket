@@ -11,7 +11,7 @@
     },
     "shortcuts": [
         [
-            "QQ Chat Exporter.exe",
+            "launcher.bat",
             "QQ Chat Exporter"
         ]
     ],
@@ -22,5 +22,6 @@
                 "url": "https://github.com/shuakami/qq-chat-exporter/releases/download/v$version/NapCat-QCE-Windows-x64-v$version.zip"
             }
         }
-    }
+    },
+    "extract_dir": "NapCat-QCE-Windows-x64"
 }
