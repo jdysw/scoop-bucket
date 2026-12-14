@@ -1,11 +1,11 @@
 {
-    "version": "2026.1202.61647",
+    "version": "2026.1202.61647.",
     "description": "Sunshine Foundation Game Streaming Server (qiin2333 杂鱼基地魔改版).",
     "homepage": "https://github.com/qiin2333/Sunshine",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AlkaidLab/foundation-sunshine/releases/download/v2026.1202.61647.%E6%9D%82%E9%B1%BC/Sunshine.v2026.1202.Portable-x64.zip",
+            "url": "https://github.com/qiin2333/Sunshine/releases/download/v2026.1202.61647.%E6%9D%82%E9%B1%BC/Sunshine.v2026.1202.Portable-x64.zip",
             "hash": "3213241ffac0404e175babf41fca24ad18be1120c9998a44a24f242cc08e3c88"
         }
     },
@@ -15,9 +15,7 @@
             "Sunshine Foundation"
         ]
     ],
-    "persist": [
-        "config"
-    ],
+    "persist": "config",
     "checkver": {
         "url": "https://api.github.com/repos/qiin2333/Sunshine/releases/latest",
         "regex": "releases/download/(?<tag>v([\\d.]+)[^/\"]*)/Sunshine\\.v(?<short>[\\d.]+)\\.Portable-x64\\.zip"
