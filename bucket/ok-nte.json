@@ -1,12 +1,12 @@
 {
-    "version": "1.5.21",
+    "version": "1.5.22",
     "description": "Automation tool for Neverness to Everness (异环自动化脚本).",
     "homepage": "https://github.com/BnanZ0/ok-nte",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.21/ok-nte-win-x86_64-v1.5.21-full.zip",
-            "hash": "8fb4f7453a24b4d3a70697d7ad36fbcfdcfff53c64f23d939abea368a82e0fc6"
+            "url": "https://github.com/BnanZ0/ok-nte/releases/download/v1.5.22/ok-nte-win-x86_64-v1.5.22-full.zip",
+            "hash": "6472e28114fe6d84105a85be506cc1f42023b4803e012d13f6795b0bf86bfc6e"
         }
     },
     "bin": "ok-nte.exe",
@@ -16,9 +16,7 @@
             "ok-nte"
         ]
     ],
-    "persist": [
-        "data"
-    ],
+    "persist": "data",
     "checkver": "github",
     "autoupdate": {
         "architecture": {
