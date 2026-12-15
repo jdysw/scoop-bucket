@@ -1,0 +1,32 @@
+{
+    "version": "3.7.0",
+    "description": "A lightweight Dynamic Island for Windows with AI agent tracking, message alerts, lyrics, file shelf, clipboard history, translation, and to-dos.",
+    "homepage": "https://island.flyliu.org",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/flyl1u/fly-island/releases/download/v3.7.0/fly-island_3.7.0_x64-setup.exe#/dl.7z",
+            "hash": "10f9936335cc81fafafc3bb9005d7c83b365ca3d0acc99c008a4c02cd8dfd593"
+        }
+    },
+    "pre_install": "Remove-Item \"$dir\\`$PLUGINSDIR\", \"$dir\\uninstall.exe\" -Force -Recurse -ErrorAction SilentlyContinue",
+    "shortcuts": [
+        [
+            "fly-island.exe",
+            "Fly Island"
+        ]
+    ],
+    "checkver": {
+        "github": "https://github.com/flyl1u/fly-island"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/flyl1u/fly-island/releases/download/v$version/fly-island_$version_x64-setup.exe#/dl.7z"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}
