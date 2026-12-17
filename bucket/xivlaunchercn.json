@@ -1,12 +1,12 @@
 {
-    "version": "3.1.0",
+    "version": "3.1.1",
     "description": "Custom launcher for Final Fantasy XIV CN (Soil / 橙月亮).",
     "homepage": "https://github.com/AtmoOmen/FFXIVQuickLauncher",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/AtmoOmen/FFXIVQuickLauncher/releases/download/3.1.0/XIVLauncherCN-win-Portable.zip",
-            "hash": "1d2a7545cdfffe76175b2107a6e4a97f3dfa1965fee5068bd522e140040118cf"
+            "url": "https://github.com/AtmoOmen/FFXIVQuickLauncher/releases/download/3.1.1/XIVLauncherCN-win-Portable.zip",
+            "hash": "a2a1815c67729918392dd1aef7e6a4c889492f2cb64e7cd35ae864693eab5c40"
         }
     },
     "bin": "XIVLauncherCN.exe",
