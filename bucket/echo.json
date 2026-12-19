@@ -1,13 +1,13 @@
 {
-    "version": "0.1.1",
+    "version": "0.2.1",
     "description": "Echo — A digital life journal for Windows.",
     "homepage": "https://mystic-stars.github.io/echo/",
     "license": "GPL-3.0-only",
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Mystic-Stars/echo/releases/download/v0.1.1/Echo-Setup-0.1.1.exe",
-            "hash": "2cab449d5f46af4b61bf241d29681207e56f0871a6188c8388674ecff921bd52"
+            "url": "https://github.com/Mystic-Stars/echo/releases/download/v0.2.1/Echo-Setup-0.2.1.exe",
+            "hash": "801207bd4ba484ceabc666ddd96fcb117056910493eed21935c2d5bf79422bc3"
         }
     },
     "shortcuts": [
