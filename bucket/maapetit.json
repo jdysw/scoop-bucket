@@ -1,12 +1,12 @@
 {
-    "version": "0.3.0-beta.3",
+    "version": "0.3.0-beta.4",
     "description": "Assistant for Petit Planet (星布谷地自动化小助手).",
     "homepage": "https://github.com/architect9331/MaaPetit",
     "license": "AGPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/architect9331/MaaPetit/releases/download/v0.3.0-beta.3/MaaPetit-v0.3.0-beta.3-win-x86_64.zip",
-            "hash": "3389747270b906b7fad48a02116f7b8be07856f79c71fda0b60e9561be509938"
+            "url": "https://github.com/architect9331/MaaPetit/releases/download/v0.3.0-beta.4/MaaPetit-v0.3.0-beta.4-win-x86_64.zip",
+            "hash": "41d1b372462ca6c7be2a6db2c88b380b7bd951adbc7419ff28fa5d232c1e8d10"
         }
     },
     "bin": "MaaPetit.exe",
