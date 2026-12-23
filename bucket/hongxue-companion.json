@@ -1,13 +1,13 @@
 {
-    "version": "1.12.3",
+    "version": "1.12.4",
     "description": "Arknights Stronghold Protocol companion assistant (鸿雪·卫戍助手).",
     "homepage": "https://github.com/bingyunhe/hongxue-stronghold-companion",
     "license": "Apache-2.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/releases/download/v1.12.3/hongxue-stronghold-companion-v1.12.3-win-x64.zip",
-            "hash": "d1807e066cfd7a4cc310a2ce6e373176e869e09380ccd160b66572786a252aa1",
-            "extract_dir": "hongxue-stronghold-companion-v1.12.3-win-x64"
+            "url": "https://github.com/bingyunhe/hongxue-stronghold-companion/releases/download/v1.12.4/hongxue-stronghold-companion-v1.12.4-win-x64.zip",
+            "hash": "278deb3d3167d9903bea2649f3cce66cdde2d9624123782619d206678ddff9dd",
+            "extract_dir": "hongxue-stronghold-companion-v1.12.4-win-x64"
         }
     },
     "bin": [
