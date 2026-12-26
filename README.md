@@ -1,42 +1,55 @@
-# Scoop Bucket Template
+# jdysw's Scoop Bucket
 
-<!-- Uncomment the following line after replacing placeholders -->
-<!-- [![Tests](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/ci.yml) [![Excavator](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml/badge.svg)](https://github.com/<username>/<bucketname>/actions/workflows/excavator.yml) -->
+个人维护的 [Scoop](https://scoop.sh) 软件源，收录常用 Windows 效率工具与游戏辅助软件，通过 GitHub Actions 自动追踪上游更新。
 
-Template bucket for [Scoop](https://scoop.sh), the Windows command-line installer.
+## 使用方法
 
-## How do I use this template?
+添加软件源：
 
-1. Generate your own copy of this repository with the "Use this template"
-   button.
-2. Allow all GitHub Actions:
-   - Navigate to `Settings` - `Actions` - `General` - `Actions permissions`.
-   - Select `Allow all actions and reusable workflows`.
-   - Then `Save`.
-3. Workflow permissions:
-   - Navigate to `Settings` - `Actions` - `General` - `Workflow permissions`.
-   - Ensure `Read repository contents and packages permissions` is selected.
-   - Then `Save`.
-4. Document the bucket in `README.md`.
-5. Replace the placeholder repository string in `bin/auto-pr.ps1`.
-6. Create new manifests by copying `bucket/app-name.json.template` to
-   `bucket/<app-name>.json`.
-7. Commit and push changes.
-8. If you'd like your bucket to be indexed on `https://scoop.sh`, add the
-   topic `scoop-bucket` to your repository.
-
-## How do I install these manifests?
-
-After manifests have been committed and pushed, run the following:
-
-```pwsh
-scoop bucket add <bucketname> https://github.com/<username>/<bucketname>
-scoop install <bucketname>/<manifestname>
+```powershell
+scoop bucket add jdysw https://github.com/jdysw/scoop-bucket
 ```
 
-## How do I contribute new manifests?
+安装或更新软件（以 `echo` 为例）：
 
-To make a new manifest contribution, please read the [Contributing
-Guide](https://github.com/ScoopInstaller/.github/blob/main/.github/CONTRIBUTING.md)
-and [App Manifests](https://github.com/ScoopInstaller/Scoop/wiki/App-Manifests)
-wiki page.
+```powershell
+scoop install jdysw/echo
+scoop update echo
+```
+
+## 收录清单
+
+### 效率与系统工具
+
+| 软件包 | 简介 |
+| --- | --- |
+| `echo` | Windows 数字生活日记（屏幕使用与键盘统计） |
+| `fly-island` | Windows 轻量级灵动岛（消息提醒、歌词、剪贴板、文件暂存等） |
+| `mygo-music` | 支持插件扩展的原生音乐播放器 |
+| `openlogi` | 开源罗技外设配置工具 |
+| `qq-chat-exporter` | QQ 聊天记录导出工具（支持 HTML / TXT / JSON / Excel） |
+| `rustyfiles` | 基于 Rust 的高速文件管理器 |
+| `sunshine-foundation` | Sunshine 串流服务端（杂鱼基地魔改版） |
+| `vxe` | 无线外设电量托盘监控工具（鼠标、键盘、耳机、手柄） |
+| `webcodex-desktop` | 云端 AI Agent 本地桌面开发环境 |
+
+### 游戏工具与助手
+
+| 软件包 | 简介 |
+| --- | --- |
+| `anamnesis` | 最终幻想 14 角色外观与姿势工具 |
+| `better-endfield-next` | 明日方舟：终末地模块化工具箱与 Mod 框架 |
+| `endhud` | 明日方舟：终末地外部 HUD 浮窗 |
+| `hongxue-companion` | 明日方舟卫戍协议助手（鸿雪·卫戍助手） |
+| `m9a` | 重返未来：1999 自动化小助手（MaaFramework） |
+| `maapetit` | 星布谷地自动化小助手 |
+| `no-reload-mod-manager` | XXMI 二次元游戏 Mod 管理器 |
+| `ok-nte` | 异环自动化脚本 |
+| `starrailassistant` | 崩坏：星穹铁道自动化助手 |
+| `xivlaunchercn` | 最终幻想 14 国服第三方启动器（橙月亮） |
+| `xxmi-launcher` | 原神 / 崩铁 / 绝区零 / 鸣潮 Mod 启动器 |
+| `zzz-onedragon` | 绝区零自动化助手（一条龙） |
+
+## 反馈
+
+如遇到安装、更新或哈希校验异常，欢迎直接提 Issue。
