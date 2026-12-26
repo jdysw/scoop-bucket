@@ -35,6 +35,9 @@
         "New-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Force | Out-Null",
         "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'DisplayName' -Value 'Echo'",
         "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'IconUri' -Value $app",
+        "$dataDir = Join-Path $env:LOCALAPPDATA 'Echo'",
+        "$cfg = Join-Path $dataDir 'config.toml'",
+        "if (-not (Test-Path $cfg)) { New-Item -ItemType Directory -Force -Path $dataDir | Out-Null; Set-Content -Path $cfg -Value \"[update]`nauto_check = false`nauto_install = false`n\" -Encoding UTF8 } elseif ((Get-Content $cfg -Raw) -notmatch '(?m)^\\[update\\]') { Add-Content -Path $cfg -Value \"`n[update]`nauto_check = false`nauto_install = false`n\" -Encoding UTF8 }",
         "if (Test-Path $daemon) { Start-Process $daemon -WorkingDirectory $cur }"
     ],
     "pre_uninstall": [
