@@ -42,9 +42,11 @@
         "$daemon = Join-Path $dir 'EchoDaemon.exe'",
         "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
         "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue",
-        "Remove-Item -Path 'HKCU:\\Software\\Classes\\echo' -Recurse -Force -ErrorAction SilentlyContinue",
-        "Remove-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Recurse -Force -ErrorAction SilentlyContinue",
-        "Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Echo' -ErrorAction SilentlyContinue",
+        "if ($cmd -eq 'uninstall') {",
+        "    Remove-Item -Path 'HKCU:\\Software\\Classes\\echo' -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Remove-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Echo' -ErrorAction SilentlyContinue",
+        "}",
         "if ($purge) { Remove-Item -Path \"$env:LOCALAPPDATA\\Echo\" -Recurse -Force -ErrorAction SilentlyContinue }"
     ],
     "checkver": {
