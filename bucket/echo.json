@@ -16,6 +16,37 @@
             "Echo"
         ]
     ],
+    "pre_install": [
+        "$appRoot = Split-Path $dir",
+        "$daemon = Join-Path $appRoot 'current\\EchoDaemon.exe'",
+        "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
+        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue"
+    ],
+    "post_install": [
+        "$cur = Join-Path (Split-Path $dir) 'current'",
+        "$app = Join-Path $cur 'Echo.exe'",
+        "$daemon = Join-Path $cur 'EchoDaemon.exe'",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\echo\\DefaultIcon' -Force | Out-Null",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\echo\\shell\\open\\command' -Force | Out-Null",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo' -Name '(default)' -Value 'URL:Echo'",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo' -Name 'URL Protocol' -Value ''",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo\\DefaultIcon' -Name '(default)' -Value \"`\"$app`\",0\"",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo\\shell\\open\\command' -Name '(default)' -Value \"`\"$app`\" `\"%1`\"\"",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Force | Out-Null",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'DisplayName' -Value 'Echo'",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'IconUri' -Value $app",
+        "if (Test-Path $daemon) { Start-Process $daemon -WorkingDirectory $cur }"
+    ],
+    "pre_uninstall": [
+        "$appRoot = Split-Path $dir",
+        "$daemon = Join-Path $dir 'EchoDaemon.exe'",
+        "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
+        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue",
+        "Remove-Item -Path 'HKCU:\\Software\\Classes\\echo' -Recurse -Force -ErrorAction SilentlyContinue",
+        "Remove-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Recurse -Force -ErrorAction SilentlyContinue",
+        "Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Echo' -ErrorAction SilentlyContinue",
+        "if ($purge) { Remove-Item -Path \"$env:LOCALAPPDATA\\Echo\" -Recurse -Force -ErrorAction SilentlyContinue }"
+    ],
     "checkver": {
         "github": "https://github.com/Mystic-Stars/echo"
     },
