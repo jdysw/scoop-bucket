@@ -58,3 +58,7 @@ scoop update echo
 ## 反馈
 
 如遇到安装、更新或哈希校验异常，欢迎直接提 Issue。
+
+## 许可证
+
+本仓库的 manifest 与脚本按 [The Unlicense](LICENSE) 释放至公共领域；所收录软件本身遵循各自上游项目的许可证。
