@@ -1,13 +1,13 @@
 {
-    "version": "4.4.4",
+    "version": "4.4.5",
     "description": "Modular toolkit and modding framework for Arknights: Endfield.",
     "homepage": "https://github.com/Dr-hydra/Better-Endfield",
     "license": "Freeware",
     "innosetup": true,
     "architecture": {
         "64bit": {
-            "url": "https://github.com/Dr-hydra/Better-Endfield/releases/download/v4.4.4/BetterEndfieldNext-4.4.4-Setup.exe",
-            "hash": "05d3aeb7c9ccb4940750eb5d8fe0c7dfeec2ac4b91736afc25b58294e42e19b4"
+            "url": "https://github.com/Dr-hydra/Better-Endfield/releases/download/v4.4.5/BetterEndfieldNext-4.4.5-Setup.exe",
+            "hash": "e514afed7ad6c028d9fda1d3d0b57001e35bdced96fd71550a8b516b47482be6"
         }
     },
     "bin": "BetterEndfieldNext.exe",
