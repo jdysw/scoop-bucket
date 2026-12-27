@@ -6,7 +6,7 @@
     "architecture": {
         "64bit": {
             "url": "https://github.com/jdysw/echo/releases/download/v0.3.0-personal.1/Echo-personal-0.3.0-personal.1-x64.zip",
-            "hash": "5261acebc95e2bab1de8fcf786946321612c0d969cfdafec45ffc0fe710d829e"
+            "hash": "799aa989ff15a336f0830c26b4f46c501315db624cc4e366a46c6cc1ccb01348"
         }
     },
     "shortcuts": [
