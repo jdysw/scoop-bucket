@@ -1,0 +1,66 @@
+{
+    "version": "0.3.0-personal.1",
+    "description": "Echo（个人定制版）— 集成多配列键盘热力图、自定义外观字体、全组合键统计与录制、受保护目录管理员自启与 Scoop 原生兼容。",
+    "homepage": "https://github.com/jdysw/echo/tree/personal",
+    "license": "GPL-3.0-only",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/jdysw/echo/releases/download/v0.3.0-personal.1/Echo-personal-0.3.0-personal.1-x64.zip",
+            "hash": "5261acebc95e2bab1de8fcf786946321612c0d969cfdafec45ffc0fe710d829e"
+        }
+    },
+    "shortcuts": [
+        [
+            "Echo.exe",
+            "Echo"
+        ]
+    ],
+    "pre_install": [
+        "$appRoot = Split-Path $dir",
+        "$daemon = Join-Path $appRoot 'current\\EchoDaemon.exe'",
+        "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
+        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue"
+    ],
+    "post_install": [
+        "$cur = Join-Path (Split-Path $dir) 'current'",
+        "$app = Join-Path $cur 'Echo.exe'",
+        "$daemon = Join-Path $cur 'EchoDaemon.exe'",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\echo\\DefaultIcon' -Force | Out-Null",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\echo\\shell\\open\\command' -Force | Out-Null",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo' -Name '(default)' -Value 'URL:Echo'",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo' -Name 'URL Protocol' -Value ''",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo\\DefaultIcon' -Name '(default)' -Value \"`\"$app`\",0\"",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\echo\\shell\\open\\command' -Name '(default)' -Value \"`\"$app`\" `\"%1`\"\"",
+        "New-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Force | Out-Null",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'DisplayName' -Value 'Echo'",
+        "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'IconUri' -Value $app",
+        "if (Test-Path $daemon) { Start-Process $daemon -WorkingDirectory $cur }"
+    ],
+    "pre_uninstall": [
+        "$appRoot = Split-Path $dir",
+        "$daemon = Join-Path $dir 'EchoDaemon.exe'",
+        "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
+        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue",
+        "if ($cmd -eq 'uninstall') {",
+        "    Remove-Item -Path 'HKCU:\\Software\\Classes\\echo' -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Remove-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Recurse -Force -ErrorAction SilentlyContinue",
+        "    Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Echo' -ErrorAction SilentlyContinue",
+        "}",
+        "if ($purge) { Remove-Item -Path \"$env:LOCALAPPDATA\\Echo\" -Recurse -Force -ErrorAction SilentlyContinue }"
+    ],
+    "checkver": {
+        "url": "https://api.github.com/repos/jdysw/echo/releases/latest",
+        "jsonpath": "$.tag_name",
+        "regex": "v(.+)"
+    },
+    "autoupdate": {
+        "architecture": {
+            "64bit": {
+                "url": "https://github.com/jdysw/echo/releases/download/v$version/Echo-personal-$version-x64.zip"
+            }
+        },
+        "hash": {
+            "url": "$baseurl/SHA256SUMS.txt"
+        }
+    }
+}

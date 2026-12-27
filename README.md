@@ -20,13 +20,14 @@ scoop update echo
 ## 收录清单
 
 <details>
-<summary>查看全部 21 款收录软件</summary>
+<summary>查看全部 22 款收录软件</summary>
 
 ### 效率与系统工具
 
 | 软件包 | 简介 |
 | --- | --- |
-| `echo` | Windows 数字生活日记（屏幕使用与键盘统计） |
+| `echo` | Windows 数字生活日记（上游官方版） |
+| `echo-personal` | Windows 数字生活日记（个人定制版：多配列、自定义外观、全组合键、管理员自启、Scoop 原生兼容） |
 | `fly-island` | Windows 轻量级灵动岛（消息提醒、歌词、剪贴板、文件暂存等） |
 | `mygo-music` | 支持插件扩展的原生音乐播放器 |
 | `openlogi` | 开源罗技外设配置工具 |
