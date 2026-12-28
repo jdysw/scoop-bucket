@@ -1,12 +1,12 @@
 {
-    "version": "0.3.0-personal.3",
-    "description": "Echo（个人定制版）— 集成多配列键盘热力图、自定义外观字体、全组合键统计与录制、受保护目录管理员自启与 Scoop 原生兼容。",
+    "version": "0.3.0-personal.4",
+    "description": "Echo（个人定制版）— 集成多配列键盘热力图与时间线回放、自定义外观字体、全组合键统计与录制、网站时长统计、受保护目录管理员自启与 Scoop 原生兼容。",
     "homepage": "https://github.com/jdysw/echo/tree/personal",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jdysw/echo/releases/download/v0.3.0-personal.3/Echo-personal-0.3.0-personal.3-x64.zip",
-            "hash": "31f529d9faa67459b577c0af05bf9643ae723d188cab0ffcb98742d20d6e5870"
+            "url": "https://github.com/jdysw/echo/releases/download/v0.3.0-personal.4/Echo-personal-0.3.0-personal.4-x64.zip",
+            "hash": "610aba676cd2a6e1e4d8b0d8cb3c0ff5f2cd4ceca52586982dda36d31e21bd09"
         }
     },
     "shortcuts": [
@@ -19,7 +19,7 @@
         "$appRoot = Split-Path $dir",
         "$daemon = Join-Path $appRoot 'current\\EchoDaemon.exe'",
         "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
-        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue"
+        "Get-Process -Name 'Echo','EchoBrowserHost' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue"
     ],
     "post_install": [
         "$cur = Join-Path (Split-Path $dir) 'current'",
@@ -34,17 +34,28 @@
         "New-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Force | Out-Null",
         "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'DisplayName' -Value 'Echo'",
         "Set-ItemProperty -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Name 'IconUri' -Value $app",
+        "$webDir = Join-Path $cur 'echo-web'",
+        "if (Test-Path (Join-Path $webDir 'chromium.json')) {",
+        "    foreach ($pair in @(@('Google\\Chrome','chromium.json'), @('Microsoft\\Edge','chromium.json'), @('Mozilla','firefox.json'))) {",
+        "        $reg = \"HKCU:\\Software\\$($pair[0])\\NativeMessagingHosts\\com.jdysw.echo\"",
+        "        New-Item -Path $reg -Force | Out-Null",
+        "        Set-ItemProperty -Path $reg -Name '(default)' -Value (Join-Path $webDir $pair[1])",
+        "    }",
+        "}",
         "if (Test-Path $daemon) { Start-Process $daemon -WorkingDirectory $cur }"
     ],
     "pre_uninstall": [
         "$appRoot = Split-Path $dir",
         "$daemon = Join-Path $dir 'EchoDaemon.exe'",
         "if (Test-Path $daemon) { Start-Process $daemon -ArgumentList '--quit' -Wait -NoNewWindow -ErrorAction SilentlyContinue }",
-        "Get-Process -Name 'Echo' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue",
+        "Get-Process -Name 'Echo','EchoBrowserHost' -ErrorAction SilentlyContinue | Where-Object { $_.Path -like \"$appRoot\\*\" } | Stop-Process -ErrorAction SilentlyContinue",
         "if ($cmd -eq 'uninstall') {",
         "    Remove-Item -Path 'HKCU:\\Software\\Classes\\echo' -Recurse -Force -ErrorAction SilentlyContinue",
         "    Remove-Item -Path 'HKCU:\\Software\\Classes\\AppUserModelId\\Echo.App' -Recurse -Force -ErrorAction SilentlyContinue",
         "    Remove-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Run' -Name 'Echo' -ErrorAction SilentlyContinue",
+        "    foreach ($k in @('Google\\Chrome','Microsoft\\Edge','Mozilla')) {",
+        "        Remove-Item -Path \"HKCU:\\Software\\$k\\NativeMessagingHosts\\com.jdysw.echo\" -Recurse -Force -ErrorAction SilentlyContinue",
+        "    }",
         "}",
         "if ($purge) { Remove-Item -Path \"$env:LOCALAPPDATA\\Echo\" -Recurse -Force -ErrorAction SilentlyContinue }"
     ],
