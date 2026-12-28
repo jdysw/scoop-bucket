@@ -20,7 +20,7 @@ scoop update echo
 ## 收录清单
 
 <details>
-<summary>查看全部 22 款收录软件</summary>
+<summary>查看全部 23 款收录软件</summary>
 
 ### 效率与系统工具
 
@@ -33,6 +33,7 @@ scoop update echo
 | `openlogi` | 开源罗技外设配置工具 |
 | `qq-chat-exporter` | QQ 聊天记录导出工具（支持 HTML / TXT / JSON / Excel） |
 | `rustyfiles` | 基于 Rust 的高速文件管理器 |
+| `rustyfiles-beta` | 基于 Rust 的高速文件管理器（预览版 / Beta 通道） |
 | `sunshine-foundation` | Sunshine 串流服务端（杂鱼基地魔改版） |
 | `vxe` | 无线外设电量托盘监控工具（鼠标、键盘、耳机、手柄） |
 | `webcodex-desktop` | 云端 AI Agent 本地桌面开发环境 |
