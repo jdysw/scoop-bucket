@@ -1,12 +1,12 @@
 {
-    "version": "0.4.0-personal.1",
+    "version": "0.4.1-personal.1",
     "description": "Echo（个人定制版）— 集成多配列键盘热力图与时间线回放、自定义外观字体、全组合键统计与录制、网站时长统计、受保护目录管理员自启与 Scoop 原生兼容。",
     "homepage": "https://github.com/jdysw/echo/tree/personal",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/jdysw/echo/releases/download/v0.4.0-personal.1/Echo-personal-0.4.0-personal.1-x64.zip",
-            "hash": "7bae8a1290ac7160108353b85f40780bb26334d3c7f2fe196340f9670170edd5"
+            "url": "https://github.com/jdysw/echo/releases/download/v0.4.1-personal.1/Echo-personal-0.4.1-personal.1-x64.zip",
+            "hash": "9c58e8e96de9f0882cd88e8b6b96e363cf851eb67f331453d6a978474c6d9dc0"
         }
     },
     "shortcuts": [
