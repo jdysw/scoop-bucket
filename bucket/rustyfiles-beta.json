@@ -1,16 +1,16 @@
 {
-    "version": "1.3.6-beta.3",
+    "version": "1.3.6-beta.4",
     "description": "A fast file manager for Windows and macOS built with Rust (Pre-release / Beta channel).",
     "homepage": "https://github.com/gelenmedya/rustyfiles",
     "license": "MIT",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.6-beta.3/rustyfiles-win-Portable.zip",
-            "hash": "c9b171b2e1c55128edc3703c8ad183718aadb5b18c83770598004c669398b5e8"
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.6-beta.4/rustyfiles-win-Portable.zip",
+            "hash": "333c3a3d9234cbaa8b0616fcc42a1bdffa70261c71815ff51d9d823c064bd248"
         },
         "arm64": {
-            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.6-beta.3/rustyfiles-win-arm64-Portable.zip",
-            "hash": "ff33164cb8a174379a4715b9c6f4590e216ffcf1c8d78e1446323e50b01c8c55"
+            "url": "https://github.com/gelenmedya/rustyfiles/releases/download/v1.3.6-beta.4/rustyfiles-win-arm64-Portable.zip",
+            "hash": "bd527dd77919549eefcf5b46426ee1cfe5b5ad64777d779e0f25d071be107a7e"
         }
     },
     "bin": "rustyfiles.exe",
